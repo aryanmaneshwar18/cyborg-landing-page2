@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Experience the next generation of AI-powered cybernetic intelligence. The future of human-machine evolution starts here." />
+  <meta name="keywords" content="AI, Cyborg, Cyberpunk, Neural Link, Quantum Computing, Machine Learning" />
+  <meta name="author" content="CYBORG Labs" />
+  <meta name="theme-color" content="#050816" />
+  <title>CYBORG • The Future Is No Longer Human</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===================== CURSOR GLOW ===================== -->
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+  <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ===================== PARTICLE CANVAS ===================== -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <!-- Logo -->
+      <a href="#" class="nav-logo" aria-label="CYBORG Home">
+        <svg class="logo-icon" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" stroke="url(#logoGrad)" stroke-width="2" fill="none"/>
+          <circle cx="18" cy="18" r="8" stroke="#00E5FF" stroke-width="1.5" fill="none" opacity="0.6"/>
+          <circle cx="18" cy="18" r="3" fill="#00E5FF"/>
+          <line x1="18" y1="2" x2="18" y2="10" stroke="#00E5FF" stroke-width="1" opacity="0.5"/>
+          <line x1="18" y1="26" x2="18" y2="34" stroke="#00E5FF" stroke-width="1" opacity="0.5"/>
+          <line x1="2" y1="18" x2="10" y2="18" stroke="#6A5CFF" stroke-width="1" opacity="0.5"/>
+          <line x1="26" y1="18" x2="34" y2="18" stroke="#6A5CFF" stroke-width="1" opacity="0.5"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36">
+              <stop offset="0%" stop-color="#00E5FF"/>
+              <stop offset="100%" stop-color="#A100FF"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">CYB<span class="logo-accent">ORG</span></span>
+      </a>
+
+      <!-- Nav Links -->
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#technology" class="nav-link" data-section="technology">Technology</a></li>
+        <li><a href="#features" class="nav-link" data-section="features">Features</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <!-- CTA Button -->
+      <a href="#cta" class="nav-cta magnetic-btn">
+        <span>Get Started</span>
+        <div class="btn-glow" aria-hidden="true"></div>
+      </a>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section class="hero" id="home" aria-label="Hero section">
+    <!-- Animated Background Elements -->
+    <div class="hero-bg" aria-hidden="true">
+      <div class="grid-overlay"></div>
+      <div class="glow-orb glow-orb-1"></div>
+      <div class="glow-orb glow-orb-2"></div>
+      <div class="glow-orb glow-orb-3"></div>
+      <div class="scanline"></div>
+    </div>
+
+    <div class="hero-container">
+      <!-- Left Content -->
+      <div class="hero-content fade-up">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span class="badge-text">NEXT-GEN CYBERNETIC SYSTEMS</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-line">THE FUTURE</span>
+          <span class="title-line">IS NO LONGER</span>
+          <span class="title-line title-accent"><span id="typed-text"></span><span class="cursor-blink">|</span></span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Experience the next generation of AI-powered cybernetic intelligence.
+          Where human potential meets machine precision.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#features" class="btn btn-primary magnetic-btn">
+            <span>Explore</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#cta" class="btn btn-secondary magnetic-btn">
+            <span>Get Started</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Floating Stats -->
+        <div class="hero-mini-stats" aria-label="Quick statistics">
+          <div class="mini-stat">
+            <span class="mini-stat-value">99.8%</span>
+            <span class="mini-stat-label">Uptime</span>
+          </div>
+          <div class="mini-stat-divider"></div>
+          <div class="mini-stat">
+            <span class="mini-stat-value">0.3ms</span>
+            <span class="mini-stat-label">Latency</span>
+          </div>
+          <div class="mini-stat-divider"></div>
+          <div class="mini-stat">
+            <span class="mini-stat-value">∞</span>
+            <span class="mini-stat-label">Scale</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Cyborg Illustration -->
+      <div class="hero-visual fade-up" aria-hidden="true">
+        <div class="cyborg-container">
+          <!-- Orbiting Rings -->
+          <div class="orbit-ring orbit-ring-1"></div>
+          <div class="orbit-ring orbit-ring-2"></div>
+          <div class="orbit-ring orbit-ring-3"></div>
+
+          <!-- Central Cyborg Head SVG -->
+          <svg class="cyborg-head" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outer Hexagonal Frame -->
+            <polygon points="200,30 350,120 350,300 200,390 50,300 50,120" 
+              stroke="url(#cybGrad1)" stroke-width="1.5" fill="none" opacity="0.4"/>
+            <polygon points="200,60 320,135 320,285 200,360 80,285 80,135" 
+              stroke="#00E5FF" stroke-width="1" fill="rgba(0,229,255,0.03)" opacity="0.6"/>
+            
+            <!-- Head Shape -->
+            <path d="M200,80 Q280,100 300,180 Q310,240 290,300 Q270,350 200,370 Q130,350 110,300 Q90,240 100,180 Q120,100 200,80Z" 
+              stroke="url(#cybGrad2)" stroke-width="2" fill="rgba(0,229,255,0.05)"/>
+            
+            <!-- Face Center Line -->
+            <line x1="200" y1="100" x2="200" y2="350" stroke="#00E5FF" stroke-width="0.5" opacity="0.3" stroke-dasharray="4,4"/>
+            
+            <!-- Eyes -->
+            <g class="cyborg-eyes">
+              <!-- Left Eye -->
+              <ellipse cx="160" cy="200" rx="30" ry="12" stroke="#00E5FF" stroke-width="2" fill="rgba(0,229,255,0.15)"/>
+              <ellipse cx="160" cy="200" rx="15" ry="8" fill="url(#eyeGlow)"/>
+              <circle cx="160" cy="200" r="4" fill="#fff"/>
+              <!-- Right Eye -->
+              <ellipse cx="240" cy="200" rx="30" ry="12" stroke="#00E5FF" stroke-width="2" fill="rgba(0,229,255,0.15)"/>
+              <ellipse cx="240" cy="200" rx="15" ry="8" fill="url(#eyeGlow)"/>
+              <circle cx="240" cy="200" r="4" fill="#fff"/>
+            </g>
+            
+            <!-- Circuit Lines -->
+            <g class="circuit-lines" opacity="0.5">
+              <path d="M120,160 L100,140 L80,140" stroke="#6A5CFF" stroke-width="1"/>
+              <path d="M280,160 L300,140 L320,140" stroke="#6A5CFF" stroke-width="1"/>
+              <path d="M140,250 L110,270 L90,270" stroke="#A100FF" stroke-width="1"/>
+              <path d="M260,250 L290,270 L310,270" stroke="#A100FF" stroke-width="1"/>
+              <path d="M200,120 L200,100 L220,80" stroke="#00E5FF" stroke-width="1"/>
+              <path d="M170,300 L150,330 L130,340" stroke="#00E5FF" stroke-width="1"/>
+              <path d="M230,300 L250,330 L270,340" stroke="#00E5FF" stroke-width="1"/>
+            </g>
+            
+            <!-- Circuit Nodes -->
+            <g class="circuit-nodes">
+              <circle cx="80" cy="140" r="3" fill="#6A5CFF"/>
+              <circle cx="320" cy="140" r="3" fill="#6A5CFF"/>
+              <circle cx="90" cy="270" r="3" fill="#A100FF"/>
+              <circle cx="310" cy="270" r="3" fill="#A100FF"/>
+              <circle cx="220" cy="80" r="3" fill="#00E5FF"/>
+              <circle cx="130" cy="340" r="3" fill="#00E5FF"/>
+              <circle cx="270" cy="340" r="3" fill="#00E5FF"/>
+            </g>
+            
+            <!-- Jaw / Mouth Plate -->
+            <path d="M160,270 Q200,290 240,270" stroke="#00E5FF" stroke-width="1.5" fill="none" opacity="0.6"/>
+            <path d="M170,280 Q200,295 230,280" stroke="#6A5CFF" stroke-width="1" fill="none" opacity="0.4"/>
+            
+            <!-- Forehead Pattern -->
+            <path d="M160,140 L200,125 L240,140" stroke="#00E5FF" stroke-width="1.5" fill="none" opacity="0.7"/>
+            <path d="M175,150 L200,140 L225,150" stroke="#6A5CFF" stroke-width="1" fill="none" opacity="0.5"/>
+            
+            <!-- Data Stream Lines (Animated) -->
+            <g class="data-streams">
+              <line x1="50" y1="180" x2="95" y2="190" stroke="#00E5FF" stroke-width="0.5" opacity="0.4"/>
+              <line x1="305" y1="190" x2="350" y2="180" stroke="#00E5FF" stroke-width="0.5" opacity="0.4"/>
+              <line x1="50" y1="220" x2="95" y2="210" stroke="#6A5CFF" stroke-width="0.5" opacity="0.4"/>
+              <line x1="305" y1="210" x2="350" y2="220" stroke="#6A5CFF" stroke-width="0.5" opacity="0.4"/>
+            </g>
+            
+            <!-- Gradients -->
+            <defs>
+              <linearGradient id="cybGrad1" x1="0" y1="0" x2="400" y2="400">
+                <stop offset="0%" stop-color="#00E5FF"/>
+                <stop offset="50%" stop-color="#6A5CFF"/>
+                <stop offset="100%" stop-color="#A100FF"/>
+              </linearGradient>
+              <linearGradient id="cybGrad2" x1="100" y1="80" x2="300" y2="370">
+                <stop offset="0%" stop-color="#00E5FF"/>
+                <stop offset="100%" stop-color="#6A5CFF"/>
+              </linearGradient>
+              <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#00E5FF" stop-opacity="1"/>
+                <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+          </svg>
+
+          <!-- Floating Hologram Elements -->
+          <div class="holo-element holo-1">
+            <span>SYS://ONLINE</span>
+          </div>
+          <div class="holo-element holo-2">
+            <span>NEURAL_LINK: ACTIVE</span>
+          </div>
+          <div class="holo-element holo-3">
+            <span>AI_CORE: v9.7</span>
+          </div>
+          <div class="holo-element holo-4">
+            <span>SYNC: 100%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" aria-label="Scroll down">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>SCROLL TO EXPLORE</span>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURES SECTION ===================== -->
+  <section class="features" id="features" aria-label="Features">
+    <div class="section-container">
+      <div class="section-header fade-up">
+        <span class="section-tag">// CAPABILITIES</span>
+        <h2 class="section-title">Engineered for <span class="gradient-text">Tomorrow</span></h2>
+        <p class="section-subtitle">Four pillars of next-generation cybernetic architecture</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1: AI Brain -->
+        <article class="feature-card tilt-card fade-up" tabindex="0" aria-label="AI Brain feature">
+          <div class="card-glow" aria-hidden="true"></div>
+          <div class="card-border" aria-hidden="true"></div>
+          <div class="card-content">
+            <div class="feature-icon">
+              <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <circle cx="40" cy="40" r="30" stroke="#00E5FF" stroke-width="1.5" fill="rgba(0,229,255,0.08)"/>
+                <circle cx="40" cy="40" r="18" stroke="#6A5CFF" stroke-width="1" fill="rgba(106,92,255,0.08)"/>
+                <circle cx="40" cy="40" r="6" fill="#00E5FF"/>
+                <!-- Neural connections -->
+                <line x1="40" y1="10" x2="40" y2="22" stroke="#00E5FF" stroke-width="1" opacity="0.6"/>
+                <line x1="40" y1="58" x2="40" y2="70" stroke="#00E5FF" stroke-width="1" opacity="0.6"/>
+                <line x1="10" y1="40" x2="22" y2="40" stroke="#00E5FF" stroke-width="1" opacity="0.6"/>
+                <line x1="58" y1="40" x2="70" y2="40" stroke="#00E5FF" stroke-width="1" opacity="0.6"/>
+                <line x1="19" y1="19" x2="27" y2="27" stroke="#6A5CFF" stroke-width="1" opacity="0.4"/>
+                <line x1="61" y1="19" x2="53" y2="27" stroke="#6A5CFF" stroke-width="1" opacity="0.4"/>
+                <line x1="19" y1="61" x2="27" y2="53" stroke="#6A5CFF" stroke-width="1" opacity="0.4"/>
+                <line x1="61" y1="61" x2="53" y2="53" stroke="#6A5CFF" stroke-width="1" opacity="0.4"/>
+                <!-- Outer dots -->
+                <circle cx="40" cy="10" r="2" fill="#00E5FF"/>
+                <circle cx="40" cy="70" r="2" fill="#00E5FF"/>
+                <circle cx="10" cy="40" r="2" fill="#00E5FF"/>
+                <circle cx="70" cy="40" r="2" fill="#00E5FF"/>
+                <circle cx="19" cy="19" r="2" fill="#6A5CFF"/>
+                <circle cx="61" cy="19" r="2" fill="#6A5CFF"/>
+                <circle cx="19" cy="61" r="2" fill="#6A5CFF"/>
+                <circle cx="61" cy="61" r="2" fill="#6A5CFF"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">AI Brain</h3>
+            <p class="feature-desc">Quantum-neural hybrid processing core with 500 trillion synaptic connections. Self-evolving architecture that learns and adapts in real-time.</p>
+            <div class="feature-tag">CORE SYSTEM</div>
+          </div>
+        </article>
+
+        <!-- Feature 2: Neural Link -->
+        <article class="feature-card tilt-card fade-up" tabindex="0" aria-label="Neural Link feature" style="--delay: 0.1s">
+          <div class="card-glow" aria-hidden="true"></div>
+          <div class="card-border" aria-hidden="true"></div>
+          <div class="card-content">
+            <div class="feature-icon">
+              <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <path d="M15,40 Q15,20 35,20 L45,20 Q65,20 65,40 Q65,60 45,60 L35,60 Q15,60 15,40Z" stroke="#6A5CFF" stroke-width="1.5" fill="rgba(106,92,255,0.08)"/>
+                <circle cx="30" cy="40" r="8" stroke="#00E5FF" stroke-width="1.5" fill="rgba(0,229,255,0.1)"/>
+                <circle cx="50" cy="40" r="8" stroke="#00E5FF" stroke-width="1.5" fill="rgba(0,229,255,0.1)"/>
+                <line x1="38" y1="40" x2="42" y2="40" stroke="#00E5FF" stroke-width="2"/>
+                <circle cx="30" cy="40" r="3" fill="#00E5FF"/>
+                <circle cx="50" cy="40" r="3" fill="#6A5CFF"/>
+                <!-- Signal waves -->
+                <path d="M10,30 Q13,28 16,30" stroke="#A100FF" stroke-width="1" fill="none" opacity="0.5"/>
+                <path d="M7,35 Q12,32 17,35" stroke="#A100FF" stroke-width="1" fill="none" opacity="0.3"/>
+                <path d="M64,30 Q67,28 70,30" stroke="#A100FF" stroke-width="1" fill="none" opacity="0.5"/>
+                <path d="M63,35 Q68,32 73,35" stroke="#A100FF" stroke-width="1" fill="none" opacity="0.3"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Neural Link</h3>
+            <p class="feature-desc">Direct brain-to-machine interface with zero-latency data transfer. Seamless bidirectional communication at the speed of thought.</p>
+            <div class="feature-tag">INTERFACE</div>
+          </div>
+        </article>
+
+        <!-- Feature 3: Quantum Processor -->
+        <article class="feature-card tilt-card fade-up" tabindex="0" aria-label="Quantum Processor feature" style="--delay: 0.2s">
+          <div class="card-glow" aria-hidden="true"></div>
+          <div class="card-border" aria-hidden="true"></div>
+          <div class="card-content">
+            <div class="feature-icon">
+              <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <rect x="20" y="20" width="40" height="40" rx="4" stroke="#A100FF" stroke-width="1.5" fill="rgba(161,0,255,0.08)"/>
+                <rect x="28" y="28" width="24" height="24" rx="2" stroke="#00E5FF" stroke-width="1" fill="rgba(0,229,255,0.06)"/>
+                <circle cx="40" cy="40" r="6" fill="url(#qGrad)" opacity="0.8"/>
+                <!-- Pins -->
+                <line x1="25" y1="15" x2="25" y2="20" stroke="#6A5CFF" stroke-width="1.5"/>
+                <line x1="35" y1="15" x2="35" y2="20" stroke="#6A5CFF" stroke-width="1.5"/>
+                <line x1="45" y1="15" x2="45" y2="20" stroke="#6A5CFF" stroke-width="1.5"/>
+                <line x1="55" y1="15" x2="55" y2="20" stroke="#6A5CFF" stroke-width="1.5"/>
+                <line x1="25" y1="60" x2="25" y2="65" stroke="#6A5CFF" stroke-width="1.5"/>
+                <line x1="35" y1="60" x2="35" y2="65" stroke="#6A5CFF" stroke-width="1.5"/>
+                <line x1="45" y1="60" x2="45" y2="65" stroke="#6A5CFF" stroke-width="1.5"/>
+                <line x1="55" y1="60" x2="55" y2="65" stroke="#6A5CFF" stroke-width="1.5"/>
+                <line x1="15" y1="25" x2="20" y2="25" stroke="#00E5FF" stroke-width="1.5"/>
+                <line x1="15" y1="35" x2="20" y2="35" stroke="#00E5FF" stroke-width="1.5"/>
+                <line x1="15" y1="45" x2="20" y2="45" stroke="#00E5FF" stroke-width="1.5"/>
+                <line x1="15" y1="55" x2="20" y2="55" stroke="#00E5FF" stroke-width="1.5"/>
+                <line x1="60" y1="25" x2="65" y2="25" stroke="#00E5FF" stroke-width="1.5"/>
+                <line x1="60" y1="35" x2="65" y2="35" stroke="#00E5FF" stroke-width="1.5"/>
+                <line x1="60" y1="45" x2="65" y2="45" stroke="#00E5FF" stroke-width="1.5"/>
+                <line x1="60" y1="55" x2="65" y2="55" stroke="#00E5FF" stroke-width="1.5"/>
+                <defs>
+                  <radialGradient id="qGrad">
+                    <stop offset="0%" stop-color="#A100FF"/>
+                    <stop offset="100%" stop-color="#00E5FF"/>
+                  </radialGradient>
+                </defs>
+              </svg>
+            </div>
+            <h3 class="feature-title">Quantum Processor</h3>
+            <p class="feature-desc">1024-qubit quantum computing engine. Solves in seconds what classical computers take millennia. True quantum supremacy.</p>
+            <div class="feature-tag">COMPUTE</div>
+          </div>
+        </article>
+
+        <!-- Feature 4: Cyber Security -->
+        <article class="feature-card tilt-card fade-up" tabindex="0" aria-label="Cyber Security feature" style="--delay: 0.3s">
+          <div class="card-glow" aria-hidden="true"></div>
+          <div class="card-border" aria-hidden="true"></div>
+          <div class="card-content">
+            <div class="feature-icon">
+              <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <path d="M40,12 L65,24 L65,45 Q65,65 40,72 Q15,65 15,45 L15,24Z" stroke="#00E5FF" stroke-width="1.5" fill="rgba(0,229,255,0.06)"/>
+                <path d="M40,22 L55,30 L55,45 Q55,58 40,63 Q25,58 25,45 L25,30Z" stroke="#6A5CFF" stroke-width="1" fill="rgba(106,92,255,0.06)"/>
+                <circle cx="40" cy="42" r="8" stroke="#00E5FF" stroke-width="1.5" fill="rgba(0,229,255,0.1)"/>
+                <path d="M36,42 L39,45 L45,39" stroke="#00E5FF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Cyber Security</h3>
+            <p class="feature-desc">Quantum-encrypted defense grid with predictive threat analysis. Autonomous countermeasures that evolve faster than attacks.</p>
+            <div class="feature-tag">DEFENSE</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TECHNOLOGY TIMELINE ===================== -->
+  <section class="technology" id="technology" aria-label="Technology timeline">
+    <div class="section-container">
+      <div class="section-header fade-up">
+        <span class="section-tag">// EVOLUTION</span>
+        <h2 class="section-title">Technology <span class="gradient-text">Timeline</span></h2>
+        <p class="section-subtitle">The path to cybernetic transcendence</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-line" aria-hidden="true">
+          <div class="timeline-progress" id="timeline-progress"></div>
+        </div>
+
+        <!-- Timeline Item 1 -->
+        <div class="timeline-item fade-up" aria-label="AI Core milestone">
+          <div class="timeline-node">
+            <div class="node-ring"></div>
+            <div class="node-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-year">PHASE 01</span>
+            <h3 class="timeline-title">AI Core</h3>
+            <p class="timeline-desc">Foundation of the cybernetic intelligence framework. Self-aware processing matrices initialized with recursive improvement protocols.</p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 2 -->
+        <div class="timeline-item fade-up" aria-label="Neural Engine milestone">
+          <div class="timeline-node">
+            <div class="node-ring"></div>
+            <div class="node-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-year">PHASE 02</span>
+            <h3 class="timeline-title">Neural Engine</h3>
+            <p class="timeline-desc">Biological neural pattern mapping and synthetic synaptic generation. Digital consciousness emerges from quantum entanglement.</p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 3 -->
+        <div class="timeline-item fade-up" aria-label="Cyber Vision milestone">
+          <div class="timeline-node">
+            <div class="node-ring"></div>
+            <div class="node-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-year">PHASE 03</span>
+            <h3 class="timeline-title">Cyber Vision</h3>
+            <p class="timeline-desc">Multi-spectrum visual processing across 47 wavelength bands. Predictive environmental modeling with 99.97% accuracy.</p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 4 -->
+        <div class="timeline-item fade-up" aria-label="Machine Learning milestone">
+          <div class="timeline-node">
+            <div class="node-ring"></div>
+            <div class="node-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-year">PHASE 04</span>
+            <h3 class="timeline-title">Machine Learning</h3>
+            <p class="timeline-desc">Autonomous knowledge acquisition through deep reinforcement learning. Systems that teach themselves beyond human comprehension.</p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 5 -->
+        <div class="timeline-item fade-up" aria-label="Quantum Network milestone">
+          <div class="timeline-node">
+            <div class="node-ring"></div>
+            <div class="node-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <span class="timeline-year">PHASE 05</span>
+            <h3 class="timeline-title">Quantum Network</h3>
+            <p class="timeline-desc">Instantaneous global consciousness mesh. Every node connected through quantum tunneling — zero latency, infinite bandwidth.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INTERACTIVE DASHBOARD ===================== -->
+  <section class="dashboard" id="about" aria-label="System dashboard">
+    <div class="section-container">
+      <div class="section-header fade-up">
+        <span class="section-tag">// SYSTEM STATUS</span>
+        <h2 class="section-title">Live <span class="gradient-text">Dashboard</span></h2>
+        <p class="section-subtitle">Real-time cybernetic system performance metrics</p>
+      </div>
+
+      <div class="dashboard-grid fade-up">
+        <!-- Main Panel -->
+        <div class="dash-panel dash-main glass-panel">
+          <div class="panel-header">
+            <span class="panel-dot green"></span>
+            <span class="panel-title">SYSTEM OVERVIEW</span>
+            <span class="panel-status">OPERATIONAL</span>
+          </div>
+          <div class="panel-body">
+            <!-- CPU -->
+            <div class="metric-row">
+              <div class="metric-info">
+                <span class="metric-label">CPU</span>
+                <span class="metric-value" data-target="87">0%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" data-width="87" style="--bar-color: #00E5FF;"></div>
+              </div>
+            </div>
+            <!-- GPU -->
+            <div class="metric-row">
+              <div class="metric-info">
+                <span class="metric-label">GPU</span>
+                <span class="metric-value" data-target="94">0%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" data-width="94" style="--bar-color: #6A5CFF;"></div>
+              </div>
+            </div>
+            <!-- Neural Sync -->
+            <div class="metric-row">
+              <div class="metric-info">
+                <span class="metric-label">Neural Sync</span>
+                <span class="metric-value" data-target="99">0%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" data-width="99" style="--bar-color: #A100FF;"></div>
+              </div>
+            </div>
+            <!-- AI Accuracy -->
+            <div class="metric-row">
+              <div class="metric-info">
+                <span class="metric-label">AI Accuracy</span>
+                <span class="metric-value" data-target="98">0%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" data-width="98" style="--bar-color: #00E5FF;"></div>
+              </div>
+            </div>
+            <!-- Energy -->
+            <div class="metric-row">
+              <div class="metric-info">
+                <span class="metric-label">Energy</span>
+                <span class="metric-value" data-target="76">0%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" data-width="76" style="--bar-color: #6A5CFF;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Circular Gauges -->
+        <div class="dash-panel dash-gauges glass-panel">
+          <div class="panel-header">
+            <span class="panel-dot cyan"></span>
+            <span class="panel-title">CORE METRICS</span>
+          </div>
+          <div class="gauges-grid">
+            <div class="gauge" aria-label="CPU at 87%">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,0.06)" stroke-width="8" fill="none"/>
+                <circle cx="60" cy="60" r="52" stroke="url(#gaugeGrad1)" stroke-width="8" fill="none" 
+                  stroke-dasharray="326.7" stroke-dashoffset="326.7" stroke-linecap="round"
+                  class="gauge-circle" data-percent="87" transform="rotate(-90 60 60)"/>
+                <defs>
+                  <linearGradient id="gaugeGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00E5FF"/>
+                    <stop offset="100%" stop-color="#6A5CFF"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-value">87<small>%</small></span>
+                <span class="gauge-name">CPU</span>
+              </div>
+            </div>
+            <div class="gauge" aria-label="GPU at 94%">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,0.06)" stroke-width="8" fill="none"/>
+                <circle cx="60" cy="60" r="52" stroke="url(#gaugeGrad2)" stroke-width="8" fill="none"
+                  stroke-dasharray="326.7" stroke-dashoffset="326.7" stroke-linecap="round"
+                  class="gauge-circle" data-percent="94" transform="rotate(-90 60 60)"/>
+                <defs>
+                  <linearGradient id="gaugeGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#6A5CFF"/>
+                    <stop offset="100%" stop-color="#A100FF"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-value">94<small>%</small></span>
+                <span class="gauge-name">GPU</span>
+              </div>
+            </div>
+            <div class="gauge" aria-label="Neural Sync at 99%">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,0.06)" stroke-width="8" fill="none"/>
+                <circle cx="60" cy="60" r="52" stroke="url(#gaugeGrad3)" stroke-width="8" fill="none"
+                  stroke-dasharray="326.7" stroke-dashoffset="326.7" stroke-linecap="round"
+                  class="gauge-circle" data-percent="99" transform="rotate(-90 60 60)"/>
+                <defs>
+                  <linearGradient id="gaugeGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#A100FF"/>
+                    <stop offset="100%" stop-color="#00E5FF"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-value">99<small>%</small></span>
+                <span class="gauge-name">SYNC</span>
+              </div>
+            </div>
+            <div class="gauge" aria-label="Energy at 76%">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,0.06)" stroke-width="8" fill="none"/>
+                <circle cx="60" cy="60" r="52" stroke="#00E5FF" stroke-width="8" fill="none"
+                  stroke-dasharray="326.7" stroke-dashoffset="326.7" stroke-linecap="round"
+                  class="gauge-circle" data-percent="76" transform="rotate(-90 60 60)"/>
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-value">76<small>%</small></span>
+                <span class="gauge-name">ENERGY</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity Log -->
+        <div class="dash-panel dash-log glass-panel">
+          <div class="panel-header">
+            <span class="panel-dot purple"></span>
+            <span class="panel-title">ACTIVITY LOG</span>
+          </div>
+          <div class="log-entries" id="log-entries" aria-live="polite">
+            <div class="log-entry">
+              <span class="log-time">00:00:01</span>
+              <span class="log-msg">[SYSTEM] Neural core initialized</span>
+            </div>
+            <div class="log-entry">
+              <span class="log-time">00:00:03</span>
+              <span class="log-msg">[AI] Deep learning modules loaded</span>
+            </div>
+            <div class="log-entry">
+              <span class="log-time">00:00:05</span>
+              <span class="log-msg">[SYNC] Quantum bridge established</span>
+            </div>
+            <div class="log-entry">
+              <span class="log-time">00:00:08</span>
+              <span class="log-msg">[SEC] Firewall protocols active</span>
+            </div>
+            <div class="log-entry">
+              <span class="log-time">00:00:12</span>
+              <span class="log-msg">[NET] Global mesh connected</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STATISTICS ===================== -->
+  <section class="statistics" aria-label="Statistics">
+    <div class="section-container">
+      <div class="stats-grid">
+        <div class="stat-card fade-up" aria-label="98% AI Accuracy">
+          <div class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="20" stroke="#00E5FF" stroke-width="1.5" fill="rgba(0,229,255,0.08)"/>
+              <path d="M16,24 L22,30 L32,18" stroke="#00E5FF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="stat-number counter" data-target="98">0</span>
+          <span class="stat-suffix">%</span>
+          <span class="stat-label">AI Accuracy</span>
+        </div>
+
+        <div class="stat-card fade-up" style="--delay: 0.1s" aria-label="250+ Neural Nodes">
+          <div class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="20" stroke="#6A5CFF" stroke-width="1.5" fill="rgba(106,92,255,0.08)"/>
+              <circle cx="24" cy="18" r="4" fill="#6A5CFF" opacity="0.8"/>
+              <circle cx="16" cy="30" r="4" fill="#6A5CFF" opacity="0.8"/>
+              <circle cx="32" cy="30" r="4" fill="#6A5CFF" opacity="0.8"/>
+              <line x1="24" y1="22" x2="18" y2="27" stroke="#6A5CFF" stroke-width="1"/>
+              <line x1="24" y1="22" x2="30" y2="27" stroke="#6A5CFF" stroke-width="1"/>
+              <line x1="19" y1="30" x2="29" y2="30" stroke="#6A5CFF" stroke-width="1"/>
+            </svg>
+          </div>
+          <span class="stat-number counter" data-target="250">0</span>
+          <span class="stat-suffix">+</span>
+          <span class="stat-label">Neural Nodes</span>
+        </div>
+
+        <div class="stat-card fade-up" style="--delay: 0.2s" aria-label="1M+ Connections">
+          <div class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="20" stroke="#A100FF" stroke-width="1.5" fill="rgba(161,0,255,0.08)"/>
+              <path d="M14,24 Q24,14 34,24 Q24,34 14,24Z" stroke="#A100FF" stroke-width="1.5" fill="rgba(161,0,255,0.1)"/>
+              <circle cx="24" cy="24" r="5" fill="#A100FF" opacity="0.6"/>
+            </svg>
+          </div>
+          <span class="stat-number counter" data-target="1">0</span>
+          <span class="stat-suffix">M+</span>
+          <span class="stat-label">Connections</span>
+        </div>
+
+        <div class="stat-card fade-up" style="--delay: 0.3s" aria-label="24/7 Monitoring">
+          <div class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="20" stroke="#00E5FF" stroke-width="1.5" fill="rgba(0,229,255,0.08)"/>
+              <circle cx="24" cy="24" r="10" stroke="#00E5FF" stroke-width="1" fill="none"/>
+              <line x1="24" y1="24" x2="24" y2="17" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"/>
+              <line x1="24" y1="24" x2="30" y2="24" stroke="#6A5CFF" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="24" cy="24" r="2" fill="#00E5FF"/>
+            </svg>
+          </div>
+          <span class="stat-number">24/7</span>
+          <span class="stat-suffix"></span>
+          <span class="stat-label">Monitoring</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TESTIMONIALS ===================== -->
+  <section class="testimonials" aria-label="Testimonials">
+    <div class="section-container">
+      <div class="section-header fade-up">
+        <span class="section-tag">// VOICES</span>
+        <h2 class="section-title">From the <span class="gradient-text">Frontier</span></h2>
+        <p class="section-subtitle">What the pioneers of cybernetic evolution have to say</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <!-- Testimonial 1 -->
+        <article class="testimonial-card tilt-card fade-up" tabindex="0">
+          <div class="card-glow" aria-hidden="true"></div>
+          <div class="card-border" aria-hidden="true"></div>
+          <div class="testimonial-content">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="testimonial-quote">
+              "The neural integration exceeded every benchmark. We're not just augmenting humans anymore — we're redefining what it means to think."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <circle cx="24" cy="24" r="23" stroke="#00E5FF" stroke-width="1" fill="rgba(0,229,255,0.1)"/>
+                  <circle cx="24" cy="18" r="8" fill="rgba(0,229,255,0.3)"/>
+                  <path d="M10,42 Q10,30 24,30 Q38,30 38,42" fill="rgba(0,229,255,0.2)"/>
+                </svg>
+              </div>
+              <div class="author-info">
+                <span class="author-name">Dr. Elena Vasquez</span>
+                <span class="author-role">Chief Neuroscientist, CyberCorp</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Testimonial 2 -->
+        <article class="testimonial-card tilt-card fade-up" tabindex="0" style="--delay: 0.1s">
+          <div class="card-glow" aria-hidden="true"></div>
+          <div class="card-border" aria-hidden="true"></div>
+          <div class="testimonial-content">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="testimonial-quote">
+              "Quantum processing at this scale was theoretical five years ago. Now it's powering real-time decision systems across three continents."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <circle cx="24" cy="24" r="23" stroke="#6A5CFF" stroke-width="1" fill="rgba(106,92,255,0.1)"/>
+                  <circle cx="24" cy="18" r="8" fill="rgba(106,92,255,0.3)"/>
+                  <path d="M10,42 Q10,30 24,30 Q38,30 38,42" fill="rgba(106,92,255,0.2)"/>
+                </svg>
+              </div>
+              <div class="author-info">
+                <span class="author-name">Marcus Chen</span>
+                <span class="author-role">Lead Engineer, Quantum Dynamics</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Testimonial 3 -->
+        <article class="testimonial-card tilt-card fade-up" tabindex="0" style="--delay: 0.2s">
+          <div class="card-glow" aria-hidden="true"></div>
+          <div class="card-border" aria-hidden="true"></div>
+          <div class="testimonial-content">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="testimonial-quote">
+              "The API is elegant, the documentation is flawless, and the SDK feels like it was designed by someone who actually writes code. Revolutionary."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <circle cx="24" cy="24" r="23" stroke="#A100FF" stroke-width="1" fill="rgba(161,0,255,0.1)"/>
+                  <circle cx="24" cy="18" r="8" fill="rgba(161,0,255,0.3)"/>
+                  <path d="M10,42 Q10,30 24,30 Q38,30 38,42" fill="rgba(161,0,255,0.2)"/>
+                </svg>
+              </div>
+              <div class="author-info">
+                <span class="author-name">Aiko Tanaka</span>
+                <span class="author-role">Senior Developer, NeoCode Labs</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CALL TO ACTION ===================== -->
+  <section class="cta-section" id="cta" aria-label="Call to action">
+    <div class="cta-bg" aria-hidden="true">
+      <div class="cta-grid"></div>
+      <div class="cta-glow-1"></div>
+      <div class="cta-glow-2"></div>
+    </div>
+    <div class="section-container">
+      <div class="cta-content fade-up">
+        <span class="section-tag">// INITIALIZE</span>
+        <h2 class="cta-title">Ready to become<br/><span class="gradient-text">the future?</span></h2>
+        <p class="cta-desc">Join the evolution. Transcend human limitations. Become part of the most advanced cybernetic network ever created.</p>
+        <a href="#contact" class="btn btn-cta magnetic-btn" aria-label="Join the evolution">
+          <span>JOIN THE EVOLUTION</span>
+          <div class="btn-glow" aria-hidden="true"></div>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" id="contact" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" aria-label="CYBORG Home">
+            <svg class="logo-icon" width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <circle cx="18" cy="18" r="16" stroke="url(#footerLogoGrad)" stroke-width="2" fill="none"/>
+              <circle cx="18" cy="18" r="8" stroke="#00E5FF" stroke-width="1.5" fill="none" opacity="0.6"/>
+              <circle cx="18" cy="18" r="3" fill="#00E5FF"/>
+              <defs>
+                <linearGradient id="footerLogoGrad" x1="0" y1="0" x2="36" y2="36">
+                  <stop offset="0%" stop-color="#00E5FF"/>
+                  <stop offset="100%" stop-color="#A100FF"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="logo-text">CYB<span class="logo-accent">ORG</span></span>
+          </a>
+          <p class="footer-tagline">Engineering the next chapter of human evolution through cybernetic intelligence.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-links-col">
+          <h4 class="footer-heading">Navigate</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#technology">Technology</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+
+        <!-- Resources -->
+        <div class="footer-links-col">
+          <h4 class="footer-heading">Resources</h4>
+          <ul class="footer-links">
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">API Reference</a></li>
+            <li><a href="#">Research Papers</a></li>
+            <li><a href="#">Changelog</a></li>
+          </ul>
+        </div>
+
+        <!-- Connect -->
+        <div class="footer-links-col">
+          <h4 class="footer-heading">Connect</h4>
+          <div class="social-icons">
+            <a href="#" class="social-icon magnetic-btn" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.11.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-icon magnetic-btn" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-icon magnetic-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-line" aria-hidden="true"></div>
+        <div class="footer-bottom-content">
+          <p class="copyright">© 2026 CYBORG Labs. All rights reserved.</p>
+          <p class="footer-credit">Engineered for the future. Built with precision.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>
